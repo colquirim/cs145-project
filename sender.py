@@ -57,6 +57,10 @@ def send_payload(transaction_int, udp_clientSock):
         if len(data) > 0:
             print(data.decode())
 
+        if (data[0:3] == 'ACK'):
+            payload_chunk_size += 1
+        else:
+            payload_chunk_size -= 1
         start = start + payload_chunk_size
         end = start + payload_chunk_size
         seq_int += 1
