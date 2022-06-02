@@ -37,7 +37,7 @@ def send_payload(transaction_int, udp_clientSock):
     transaction_number = str(int(transaction_int)).zfill(7)
     sent_packet_count = 0
 
-    payload_chunk_size = 3
+    payload_chunk_size = int(0.2 * len(payload_string))
     start = 0
     z = 0
     end = start + payload_chunk_size
@@ -59,12 +59,13 @@ def send_payload(transaction_int, udp_clientSock):
             print(data_string)
             
         if (data_string[0:3] == 'ACK'):
-            payload_chunk_size += 2
+            payload_chunk_size += 1
+            start = start + payload_chunk_size
+            end = start + payload_chunk_size
+            seq_int += 1
         elif (data == 'Invalid packet'):
-            payload_chunk_size -= 1
-        start = start + payload_chunk_size
-        end = start + payload_chunk_size
-        seq_int += 1
+            payload_chunk_size = int(0.9 * payload_chunk_size)
+        
 
 def parse_cmd(args):
     # list of flags and initialize empty list of argument values
