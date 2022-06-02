@@ -49,6 +49,7 @@ def send_payload(transaction_number, udp_clientSock):
             z = 1
 
         packet_string = "ID{0}{1}{2}{3}{4}".format(i_ID, sequence_number, transaction_number, z, payload_chunk)
+        print("{0}\n".format(packet_string))
         udp_clientSock.sendto(packet_string.encode(), (a_IP, int(s_port_receiver)))
 
         # receive ACK message
