@@ -55,11 +55,12 @@ def send_payload(transaction_int, udp_clientSock):
         # receive ACK message
         data, addr = udp_clientSock.recvfrom(1024)
         if len(data) > 0:
-            print(data.decode())
-
-        if (data[0:3] == 'ACK'):
+            data_string = data.decode()
+            print(data_string)
+            
+        if (data_string[0:3] == 'ACK'):
             payload_chunk_size += 1
-        else:
+        elif (data == 'Invalid packet'):
             payload_chunk_size -= 1
         start = start + payload_chunk_size
         end = start + payload_chunk_size
