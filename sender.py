@@ -59,7 +59,7 @@ def send_payload(transaction_int, udp_clientSock):
             print(data_string)
             
         if (data_string[0:3] == 'ACK'):
-            payload_chunk_size += 1
+            payload_chunk_size += 2
         elif (data == 'Invalid packet'):
             payload_chunk_size -= 1
         start = start + payload_chunk_size
