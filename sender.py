@@ -31,10 +31,10 @@ def divide_payload(payload_string, payload_chunk_size):
 
     return payload_chunks
 
-def send_payload(transaction_number, udp_clientSock):
+def send_payload(transaction_int, udp_clientSock):
     payload_string = get_payload(f_filename)
     seq_int = 0
-    #transaction_number = str(transaction_int).zfill(7)
+    transaction_number = str(int(transaction_int)).zfill(7)
     sent_packet_count = 0
 
     payload_chunk_size = 3
