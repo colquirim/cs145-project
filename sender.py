@@ -38,6 +38,7 @@ def send_payload(transaction_int, udp_clientSock):
     sent_packet_count = 0
 
     payload_chunk_size = int(0.15 * len(payload_string))
+    print("chunk size is {0}, string length is {1}\n".format(payload_chunk_size, len(payload_string)))
     start = 0
     z = 0
     end = start + payload_chunk_size
@@ -59,14 +60,15 @@ def send_payload(transaction_int, udp_clientSock):
                 data_string = data.decode()
             except:
                 payload_chunk_size = int(0.9 * payload_chunk_size)
-           else: 
-            	print(data_string)
-            
-            	if (data_string[0:3] == 'ACK'):
-                	payload_chunk_size += 1
-                	start = start + payload_chunk_size
-                	end = start + payload_chunk_size
-                	seq_int += 1
+                print("adjusting chunk size to {0}\n".format(payload_chunk_size))
+            else: 
+                print(data_string)
+
+            if (data_string[0:3] == 'ACK'):
+                payload_chunk_size += 1
+                start = start + payload_chunk_size
+                end = start + payload_chunk_size
+                seq_int += 1
         
 
 def parse_cmd(args):
