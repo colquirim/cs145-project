@@ -7,6 +7,9 @@ import socket
 import hashlib
 import argparse
 
+TIMEOUT = 10
+
+# given function for computing checksum 
 def compute_checksum(packet):
     return hashlib.md5(packet.encode('utf-8')).hexdigest()
 
@@ -16,14 +19,42 @@ def get_payload(payload_filename):
     payload_string = payload_file.read()
     return payload_string
 
-def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID):
-    payload_string = get_payload(f_filename)
-    seq_int = 0
+def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_receiver, i_ID):
+    payload_size = len(payload_string)
     transaction_number = str(int(transaction_int)).zfill(7)
-    sent_packet_count = 0
+    sequence_number = str(0).zfill(7)
+    z = 0
 
-    payload_chunk_size = int(0.05 * len(payload_string))
-    print("chunk size is {0}, string length is {1}\n".format(payload_chunk_size, len(payload_string)))
+    initial_ratio = 0.1
+    ratio_slice = 0.5
+    payload_chunk_size = int(initial_ratio * payload_size)
+    
+    while (True):
+        print("chunk size is {0}, string length is {1}".format(payload_chunk_size, payload_size))
+
+        payload_chunk = payload_string[0:payload_chunk_size]
+        packet_string = "ID{0}SN{1}TXN{2}LAST{3}{4}".format(i_ID, sequence_number, transaction_number, z, payload_chunk)
+        print("{0}\n".format(packet_string))
+        
+        udp_clientSock.sendto(packet_string.encode(), (a_IP, int(s_port_receiver)))
+
+        try:
+            ACK, addr = udp_clientSock.recvfrom(1024)
+            ACK_msg = ACK.decode()
+        except socket.error():
+            payload_chunk_size = ratio_slice * payload_chunk_size
+        print(ACK_msg)
+
+        if (ACK_msg[-32:] == compute_checksum(packet_string)):
+            print("Found equal checksum! Sending {0} characters each round".format(payload_chunk_size))
+            break
+
+    return payload_chunk_size
+
+def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size):
+    seq_int = 1
+    transaction_number = str(int(transaction_int)).zfill(7)
+
     start = 0
     z = 0
     end = start + payload_chunk_size
@@ -90,20 +121,23 @@ def main():
     # intent message format
     INTENT_MESSAGE = "ID{0}".format(i_ID)
 
-    # connection via udp
+    # connection via udp, set a timeout, and bind with sender port
     udp_clientSock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    udp_clientSock.settimeout(TIMEOUT)
     udp_clientSock.bind((socket.gethostbyname(socket.gethostname()), c_port_sender))
 
     # send Intent Message via udp
     udp_clientSock.sendto(INTENT_MESSAGE.encode(), (a_IP, int(s_port_receiver)))
 
-    print("Waiting to receive Accept Message\n")
+    print("Waiting to receive Accept Message...\n")
     # receive Accept Message from server via udp
     data = udp_clientSock.recv(1024)
     if len(data) > 0:
         print("TRANSACTION NUMBER IS: {0}\n".format(data.decode()))
-        print("data is {0}".format(data))
-        send_payload(data, udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID)
+        payload_string = get_payload(f_filename)
+        size = find_max_size(payload_string, int(data), udp_clientSock, a_IP, s_port_receiver, i_ID)
+        print("-------- SENDING OTHER PACKETS --------\n")
+        #send_payload(int(data), udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size)
 
 if __name__ == "__main__":
     main()
