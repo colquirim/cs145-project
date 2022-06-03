@@ -70,7 +70,7 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
 
         packet_string = "ID{0}SN{1}TXN{2}LAST{3}{4}".format(i_ID, sequence_number, transaction_number, z, payload_chunk)
         #print("{0}\n".format(packet_string))
-        print("Sending packet ({2}/{3})\t{1}".format(seq_int + 1, number_of_packets, packet_string))
+        print("Sending packet ({0}/{1})\t{2}".format(seq_int + 1, number_of_packets, packet_string))
         udp_clientSock.sendto(packet_string.encode(), (a_IP, int(s_port_receiver)))
 
         try:
@@ -134,7 +134,7 @@ def main():
         payload_string = get_payload(f_filename)
         size = find_max_size(payload_string, int(data), udp_clientSock, a_IP, s_port_receiver, i_ID)
         print("-------- SENDING OTHER PACKETS --------\n")
-        #send_payload(int(data), udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size)
+        send_payload(int(data), udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size)
 
 if __name__ == "__main__":
     main()
