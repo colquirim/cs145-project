@@ -34,7 +34,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
 
         payload_chunk = payload_string[0:payload_chunk_size]
         packet_string = "ID{0}SN{1}TXN{2}LAST{3}{4}".format(i_ID, sequence_number, transaction_number, z, payload_chunk)
-        print("{0}\n".format(packet_string))
+        print("Trying to send: {0}\n".format(packet_string))
         
         udp_clientSock.sendto(packet_string.encode(), (a_IP, int(s_port_receiver)))
 
@@ -43,10 +43,11 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
             ACK_msg = ACK.decode()
         except socket.error():
             payload_chunk_size = ratio_slice * payload_chunk_size
-        print(ACK_msg)
+        #print("Trying to : {0}".format(ACK_msg))
 
         if (ACK_msg[-32:] == compute_checksum(packet_string)):
-            print("Found equal checksum! Sending {0} characters each round".format(payload_chunk_size))
+            print("Found equal checksum! Sending {0} characters each round.\n".format(payload_chunk_size))
+            print("-------- FIRST PACKET SENT --------\n")
             break
 
     return payload_chunk_size
@@ -54,10 +55,12 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
 def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size):
     seq_int = 1
     transaction_number = str(int(transaction_int)).zfill(7)
-
-    start = 0
     z = 0
-    end = start + payload_chunk_size
+    number_of_packets = int(len(payload_string)/size)
+
+    # start of next packet sent is at index size
+    start = size
+    end = start + size
 
     while (end < len(payload_string)):
         sequence_number = str(seq_int).zfill(7)
@@ -66,25 +69,19 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
             z = 1
 
         packet_string = "ID{0}SN{1}TXN{2}LAST{3}{4}".format(i_ID, sequence_number, transaction_number, z, payload_chunk)
-        print("{0}\n".format(packet_string))
+        #print("{0}\n".format(packet_string))
+        print("Sending packet ({2}/{3})\t{1}".format(seq_int + 1, number_of_packets, packet_string))
         udp_clientSock.sendto(packet_string.encode(), (a_IP, int(s_port_receiver)))
 
-        # receive ACK message
-        data, addr = udp_clientSock.recvfrom(1024)
-        if len(data) > 0:
-            try:
-                data_string = data.decode()
-            except socket.error():
-                payload_chunk_size = int(0.9 * payload_chunk_size)
-                print("adjusting chunk size to {0}\n".format(payload_chunk_size))
-            else: 
-                print(data_string)
+        try:
+            ACK, addr = udp_clientSock.recvfrom(1024)
+            ACK_msg = ACK.decode()
+        except socket.error():
+            break
 
-            if (data_string[0:3] == 'ACK'):
-                payload_chunk_size += int(0.0025 * len(payload_string))
-                start = start + payload_chunk_size
-                end = start + payload_chunk_size
-                seq_int += 1
+        if (ACK_msg[-32:] == compute_checksum(packet_string)):
+            print("Succesfully sent packet {0}", seq_int + 1)
+            break
 
 def parse_cmd(input_str):
     args = argparse.ArgumentParser()
@@ -95,7 +92,7 @@ def parse_cmd(input_str):
     args.add_argument('-i', dest='i', default = "8e1292ed")
 
     cmd_args = args.parse_args()
-    print(cmd_args)
+    #print(cmd_args)
 
     return cmd_args
 
