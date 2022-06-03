@@ -99,9 +99,10 @@ def main():
 
     print("Waiting to receive Accept Message\n")
     # receive Accept Message from server via udp
-    data, addr = udp_clientSock.recvfrom(1024)
+    data = udp_clientSock.recv(1024)
     if len(data) > 0:
         print("TRANSACTION NUMBER IS: {0}\n".format(data.decode()))
+        print("data is {0}".format(data))
         send_payload(data, udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID)
 
 if __name__ == "__main__":
