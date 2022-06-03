@@ -60,7 +60,7 @@ def parse_cmd(input_str):
     args.add_argument('-f', dest='f', default = "8e1292ed.txt")
     args.add_argument('-a', dest='a', default = "10.0.7.141")
     args.add_argument('-s', dest='s', default = 9000, type=int)
-    args.add_argument('-c', dest='c', default = 6736, type=int)
+    args.add_argument('-c', dest='c', default = 6737, type=int)
     args.add_argument('-i', dest='i', default = "8e1292ed")
 
     cmd_args = args.parse_args()
