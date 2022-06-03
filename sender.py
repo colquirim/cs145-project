@@ -58,7 +58,7 @@ def send_payload(transaction_int, udp_clientSock):
         if len(data) > 0:
             try:
                 data_string = data.decode()
-            except:
+            except socket.error():
                 payload_chunk_size = int(0.9 * payload_chunk_size)
                 print("adjusting chunk size to {0}\n".format(payload_chunk_size))
             else: 
