@@ -77,11 +77,11 @@ def main():
     # parse arguments and set them to the following variables for later use
     cmd_args = parse_cmd(args_list)
 
-    f_filename = cmd_args.f
-    a_IP = cmd_args.a
-    s_port_receiver = cmd_args.s
-    c_port_sender = cmd_args.c
-    i_ID = cmd_args.i
+    f_filename = str(cmd_args.f)
+    a_IP = str(cmd_args.a)
+    s_port_receiver = int(cmd_args.s)
+    c_port_sender = int(cmd_args.c)
+    i_ID = str(cmd_args.i)
 
     # print arguments for verification
     print("-f: {0} | -a: {1} | -s: {2} | -c: {3} | -i: {4}".format(f_filename, a_IP, s_port_receiver, c_port_sender, i_ID))
