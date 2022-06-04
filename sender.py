@@ -8,7 +8,7 @@ import socket
 import hashlib
 import argparse
 
-TIMEOUT = 8
+TIMEOUT = 10
 
 # given function for computing checksum 
 def compute_checksum(packet):
