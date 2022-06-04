@@ -93,7 +93,6 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
 
         try:
             ACK, addr = udp_clientSock.recvfrom(1024)
-            
         except socket.error:
             continue
         else:
