@@ -67,7 +67,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
 
 def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size):
     
-    udp_clientSock.settimeout(5)
+    udp_clientSock.settimeout(10)
     
     seq_int = 1
     transaction_number = str(int(transaction_int)).zfill(7)
