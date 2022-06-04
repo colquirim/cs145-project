@@ -21,7 +21,7 @@ def get_payload(payload_filename):
     # open and read payload file
     payload_file = open(payload_filename, "r")
     payload_string = payload_file.read()
-    
+
     # returning payload file contents
     return payload_string
 
@@ -32,7 +32,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
     z = 0
 
     initial_ratio = 0.11
-    ratio_slice = 0.6
+    ratio_slice = 0.7
     payload_chunk_size = math.floor(initial_ratio * payload_size)
     
     while (True):
