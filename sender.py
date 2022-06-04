@@ -10,7 +10,7 @@ import argparse
 import math
 import time
 
-TIMEOUT = 10
+TIMEOUT = 5
 
 # given function for computing checksum 
 def compute_checksum(packet):
@@ -54,7 +54,6 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
             if (ACK_msg[-32:] == compute_checksum(packet_string)):
                 print("Equal checksum found. Sending {0} characters each round.\n".format(payload_chunk_size))
                 print("Succesfully sent ({0}/{1}) characters.".format(payload_chunk_size, payload_size))
-                TIMEOUT -= 5
                 break
 
     end_time = time.time()
