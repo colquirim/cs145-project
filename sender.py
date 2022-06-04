@@ -170,7 +170,7 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
 
 # function for parsing arguments in command input
 # documentation for argparse can be found in https://docs.python.org/3/howto/argparse.html
-def parse_cmd(input_str):
+def parse_cmd(input_list):
     args = argparse.ArgumentParser()
 
     # adding arguments to args and setting default values
