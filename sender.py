@@ -63,7 +63,7 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
     start = size
     end = start + size
 
-    while (end < len(payload_string)):
+    while (True):
         sequence_number = str(seq_int).zfill(7)
         payload_chunk = payload_string[start : end]
         if (end >= len(payload_string)):
@@ -83,6 +83,10 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
         if (ACK_msg[-32:] == compute_checksum(packet_string)):
             characters_sent = characters_sent + size
             print("Succesfully sent ({0}/{1}) characters.".format(characters_sent, len(payload_string)))
+            
+            if (end > len(payload_string)):
+                break
+
             start = start + size
             end = end + size
             seq_int += 1
