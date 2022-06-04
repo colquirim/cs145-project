@@ -29,18 +29,23 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
     sequence_number = str(0).zfill(7)
     z = 0
 
+    payload_size_guesses = {}
+
     initial_ratio = 0.11
     ratio_slice = 0.85
     payload_chunk_size = math.floor(initial_ratio * payload_size)
     
     while (True):
         print("TRY Chunk size: {0} | String length: {1}".format(payload_chunk_size, payload_size))
-
+        
         payload_chunk = payload_string[0:payload_chunk_size]
         packet_string = "ID{0}SN{1}TXN{2}LAST{3}{4}".format(i_ID, sequence_number, transaction_number, z, payload_chunk)
+        payload_size_guesses[compute_checksum(packet_string)] = payload_chunk_size
+
         print("Trying to send: {0}\n".format(packet_string))
         
         udp_clientSock.sendto(packet_string.encode(), (a_IP, int(s_port_receiver)))
+
 
         try:
             ACK, addr = udp_clientSock.recvfrom(1024)
@@ -49,14 +54,15 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
         except socket.error:
             payload_chunk_size = math.floor(ratio_slice * payload_chunk_size)
         else:
-            if (ACK_msg[-32:] == compute_checksum(packet_string)):
-                print("Equal checksum found. Sending {0} characters each round.\n".format(payload_chunk_size))
-                print("Succesfully sent ({0}/{1}) characters.".format(payload_chunk_size, payload_size))
-                break
+            #if (ACK_msg[-32:] == compute_checksum(packet_string)):
+            final_size = payload_size_guesses.get(ACK_msg[-32:])
+            print("Equal checksum found. Sending {0} characters each round.\n".format(final_size))
+            print("Succesfully sent ({0}/{1}) characters.".format(final_size, payload_size))
+            break
 
     end_time = time.time()
     print("Time to find max payload size: {0}\n".format(round(end_time - start_time), 3))
-    return payload_chunk_size
+    return final_size
 
 def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size):
     seq_int = 1
@@ -67,8 +73,6 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
     # start of next packet sent is at index size
     start = size
     end = start + size
-
-    #udp_clientSock.settimeout(10)
 
     while (True):
         sequence_number = str(seq_int).zfill(7)
