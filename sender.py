@@ -56,7 +56,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
             ACK_msg = ACK.decode()
             print("Server sends: {0}".format(ACK_msg))
 
-            final_size = payload_size_guesses.get(ACK_msg[-32:])
+            final_size = payload_size_guesses.get(ACK_msg[-32: ])
             print("Equal checksum found. Sending {0} characters each round.\n".format(final_size))
             print("Succesfully sent ({0}/{1}) characters.".format(final_size, payload_size))
             break
@@ -96,17 +96,18 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
         except socket.error:
             continue
         else:
-            ACK_msg = ACK.decode()
-            characters_sent = characters_sent + size  
-            if (end > len(payload_string)):
-                print("Succesfully sent ({0}/{1}) characters.".format(len(payload_string), len(payload_string)))
-                break
+            if (ACK_msg[-32: ] == compute_checksum(packet_string)):
+                ACK_msg = ACK.decode()
+                characters_sent = characters_sent + size  
+                if (end > len(payload_string)):
+                    print("Succesfully sent ({0}/{1}) characters.".format(len(payload_string), len(payload_string)))
+                    break
 
-            print("Succesfully sent ({0}/{1}) characters.".format(characters_sent, len(payload_string)))
+                print("Succesfully sent ({0}/{1}) characters.".format(characters_sent, len(payload_string)))
 
-            start = start + size
-            end = end + size
-            seq_int += 1
+                start = start + size
+                end = end + size
+                seq_int += 1
 
 # function for parsing arguments in command input
 # documentation for argparse can be found in https://docs.python.org/3/howto/argparse.html
