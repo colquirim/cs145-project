@@ -145,6 +145,7 @@ def main():
         payload_string = get_payload(f_filename)
 
         start_time = time.time()
+        print("-------- FINDING MAX PACKET SIZE --------")
         size = find_max_size(payload_string, int(data), udp_clientSock, a_IP, s_port_receiver, i_ID, start_time)
 
         print("-------- SENDING OTHER PACKETS --------")
