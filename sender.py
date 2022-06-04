@@ -1,7 +1,8 @@
 # Coleen Quirim
-# 20805907
+# 201805907
 # CS 145 LAB1
 
+# libraries imported
 import sys
 import socket
 import hashlib
@@ -30,7 +31,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
     payload_chunk_size = int(initial_ratio * payload_size)
     
     while (True):
-        print("chunk size is {0}, string length is {1}".format(payload_chunk_size, payload_size))
+        print("TRY Chunk size: {0} | String length: {1}".format(payload_chunk_size, payload_size))
 
         payload_chunk = payload_string[0:payload_chunk_size]
         packet_string = "ID{0}SN{1}TXN{2}LAST{3}{4}".format(i_ID, sequence_number, transaction_number, z, payload_chunk)
@@ -39,13 +40,14 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
         udp_clientSock.sendto(packet_string.encode(), (a_IP, int(s_port_receiver)))
 
         try:
-            ACK_msg = udp_clientSock.recv(1024).decode()
-        except socket.error():
+            ACK, addr = udp_clientSock.recv(1024)
+            ACK_msg = ACK.decode()
+        except socket.error:
             payload_chunk_size = ratio_slice * payload_chunk_size
         #print("Trying to : {0}".format(ACK_msg))
 
         if (ACK_msg[-32:] == compute_checksum(packet_string)):
-            print("Found equal checksum! Sending {0} characters each round.\n".format(payload_chunk_size))
+            print("Equal checksum found. Sending {0} characters each round.\n".format(payload_chunk_size))
             print("-------- FIRST PACKET SENT --------\n")
             break
 
