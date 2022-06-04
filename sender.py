@@ -7,6 +7,7 @@ import sys
 import socket
 import hashlib
 import argparse
+import time
 
 TIMEOUT = 10
 
@@ -20,7 +21,7 @@ def get_payload(payload_filename):
     payload_string = payload_file.read()
     return payload_string
 
-def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_receiver, i_ID):
+def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_receiver, i_ID, start_time):
     payload_size = len(payload_string)
     transaction_number = str(int(transaction_int)).zfill(7)
     sequence_number = str(0).zfill(7)
@@ -50,6 +51,8 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
                 print("Succesfully sent ({0}/{1}) characters.".format(payload_chunk_size, payload_size))
                 break
 
+    end_time = time.time()
+    print("Time to find max payload size: {0}".format(end_time - start_time))
     return payload_chunk_size
 
 def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size):
@@ -140,7 +143,10 @@ def main():
     if len(data) > 0:
         print("TRANSACTION NUMBER IS: {0}\n".format(data.decode()))
         payload_string = get_payload(f_filename)
-        size = find_max_size(payload_string, int(data), udp_clientSock, a_IP, s_port_receiver, i_ID)
+
+        start_time = time.time()
+        size = find_max_size(payload_string, int(data), udp_clientSock, a_IP, s_port_receiver, i_ID, start_time)
+
         print("-------- SENDING OTHER PACKETS --------\n")
         send_payload(int(data), udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size)
 
