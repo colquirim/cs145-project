@@ -33,7 +33,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
 
     payload_size_guesses = {}
 
-    initial_ratio = 0.11
+    initial_ratio = 0.125
     ratio_slice = 0.85
     payload_chunk_size = math.floor(initial_ratio * payload_size)
     
