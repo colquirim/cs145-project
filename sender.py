@@ -93,12 +93,12 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
 
         try:
             ACK, addr = udp_clientSock.recvfrom(1024)
-            ACK_msg = ACK.decode()
+            
         except socket.error:
             continue
         else:
-            characters_sent = characters_sent + size
-                
+            ACK_msg = ACK.decode()
+            characters_sent = characters_sent + size  
             if (end > len(payload_string)):
                 print("Succesfully sent ({0}/{1}) characters.".format(len(payload_string), len(payload_string)))
                 break
