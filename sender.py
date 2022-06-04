@@ -8,7 +8,7 @@ import socket
 import hashlib
 import argparse
 
-TIMEOUT = 10
+TIMEOUT = 8
 
 # given function for computing checksum 
 def compute_checksum(packet):
@@ -81,10 +81,12 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
 
         if (ACK_msg[-32:] == compute_checksum(packet_string)):
             characters_sent = characters_sent + size
-            print("Succesfully sent ({0}/{1}) characters.".format(characters_sent, len(payload_string)))
             
             if (end > len(payload_string)):
+                print("Succesfully sent ({0}/{1}) characters.".format(len(payload_string), len(payload_string)))
                 break
+
+            print("Succesfully sent ({0}/{1}) characters.".format(characters_sent, len(payload_string)))
 
             start = start + size
             end = end + size
