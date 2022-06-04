@@ -27,7 +27,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
     sequence_number = str(0).zfill(7)
     z = 0
 
-    initial_ratio = 0.13
+    initial_ratio = 0.12
     ratio_slice = 0.8
     payload_chunk_size = int(initial_ratio * payload_size)
     
