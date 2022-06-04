@@ -40,7 +40,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
         udp_clientSock.sendto(packet_string.encode(), (a_IP, int(s_port_receiver)))
 
         try:
-            ACK, addr = udp_clientSock.recv(1024)
+            ACK, addr = udp_clientSock.recvfrom(1024)
             ACK_msg = ACK.decode()
         except socket.error:
             payload_chunk_size = ratio_slice * payload_chunk_size
