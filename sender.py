@@ -66,7 +66,7 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
     while (end < len(payload_string)):
         sequence_number = str(seq_int).zfill(7)
         payload_chunk = payload_string[start : end]
-        if (end == len(payload_string)):
+        if (end >= len(payload_string)):
             z = 1
 
         packet_string = "ID{0}SN{1}TXN{2}LAST{3}{4}".format(i_ID, sequence_number, transaction_number, z, payload_chunk)
@@ -85,6 +85,7 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
             print("Succesfully sent ({0}/{1}) characters.".format(characters_sent, len(payload_string)))
             start = start + size
             end = end + size
+            seq_int += 1
 
 def parse_cmd(input_str):
     args = argparse.ArgumentParser()
