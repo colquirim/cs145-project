@@ -27,7 +27,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
     sequence_number = str(0).zfill(7)
     z = 0
 
-    initial_ratio = 0.12
+    initial_ratio = 0.1
     ratio_slice = 0.8
     payload_chunk_size = int(initial_ratio * payload_size)
     
@@ -52,7 +52,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
                 break
 
     end_time = time.time()
-    print("Time to find max payload size: {0}".format(end_time - start_time))
+    print("Time to find max payload size: {0}".format(round(end_time - start_time), 3))
     return payload_chunk_size
 
 def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size):
