@@ -24,6 +24,8 @@ def get_payload(payload_filename):
     return payload_string
 
 def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_receiver, i_ID, start_time):
+    udp_clientSock.settimeout(5)
+
     payload_size = len(payload_string)
     transaction_number = str(int(transaction_int)).zfill(7)
     sequence_number = str(0).zfill(7)
