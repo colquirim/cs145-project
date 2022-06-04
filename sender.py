@@ -83,6 +83,8 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
         if (ACK_msg[-32:] == compute_checksum(packet_string)):
             characters_sent = characters_sent + size
             print("Succesfully sent ({0}/{1}) characters.".format(characters_sent, len(payload_string)))
+            start = start + size
+            end = end + size
 
 def parse_cmd(input_str):
     args = argparse.ArgumentParser()
@@ -93,7 +95,6 @@ def parse_cmd(input_str):
     args.add_argument('-i', dest='i', default = "8e1292ed")
 
     cmd_args = args.parse_args()
-    #print(cmd_args)
 
     return cmd_args
 
