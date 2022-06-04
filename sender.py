@@ -48,7 +48,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
 
         if (ACK_msg[-32:] == compute_checksum(packet_string)):
             print("Equal checksum found. Sending {0} characters each round.\n".format(payload_chunk_size))
-            print("-------- FIRST PACKET SENT --------\n")
+            print("-------- FIRST PACKET SENT --------")
             break
 
     return payload_chunk_size
@@ -57,7 +57,6 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
     seq_int = 1
     transaction_number = str(int(transaction_int)).zfill(7)
     z = 0
-    number_of_packets = int(len(payload_string)/size)
 
     # start of next packet sent is at index size
     start = size
@@ -71,7 +70,7 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
 
         packet_string = "ID{0}SN{1}TXN{2}LAST{3}{4}".format(i_ID, sequence_number, transaction_number, z, payload_chunk)
         #print("{0}\n".format(packet_string))
-        print("Sending packet ({0}/{1})\t{2}".format(seq_int + 1, number_of_packets, packet_string))
+        print("Sending packet\t{0}".format(packet_string))
         udp_clientSock.sendto(packet_string.encode(), (a_IP, int(s_port_receiver)))
 
         try:
@@ -81,8 +80,7 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
             break
 
         if (ACK_msg[-32:] == compute_checksum(packet_string)):
-            print("Succesfully sent packet {0}", seq_int + 1)
-            break
+            print("Succesfully sent ({0}/{1}) characters.".format(size, len(payload_string)))
 
 def parse_cmd(input_str):
     args = argparse.ArgumentParser()
