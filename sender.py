@@ -152,5 +152,9 @@ def main():
         print("-------- SENDING OTHER PACKETS --------")
         send_payload(int(data), udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size)
 
+        print("-------- END OF TRANSACTION --------")
+        end_time = time.time()
+        print("Time to send payload: {0}\n".format(round(end_time - start_time), 3))
+
 if __name__ == "__main__":
     main()
