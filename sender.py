@@ -68,7 +68,7 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
     start = size
     end = start + size
 
-    udp_clientSock.settimeout(5)
+    #udp_clientSock.settimeout(10)
 
     while (True):
         sequence_number = str(seq_int).zfill(7)
@@ -80,7 +80,6 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
             payload_chunk = payload_string[start : end]
 
         packet_string = "ID{0}SN{1}TXN{2}LAST{3}{4}".format(i_ID, sequence_number, transaction_number, z, payload_chunk)
-        #print("{0}\n".format(packet_string))
         print("Sending packet\t{0}".format(packet_string))
         udp_clientSock.sendto(packet_string.encode(), (a_IP, int(s_port_receiver)))
 
