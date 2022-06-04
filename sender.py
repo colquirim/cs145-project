@@ -8,7 +8,7 @@ import socket
 import hashlib
 import argparse
 
-TIMEOUT = 10
+TIMEOUT = 5
 
 # given function for computing checksum 
 def compute_checksum(packet):
@@ -26,8 +26,8 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
     sequence_number = str(0).zfill(7)
     z = 0
 
-    initial_ratio = 0.1
-    ratio_slice = 0.5
+    initial_ratio = 0.15
+    ratio_slice = 0.08
     payload_chunk_size = int(initial_ratio * payload_size)
     
     while (True):
