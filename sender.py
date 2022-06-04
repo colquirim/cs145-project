@@ -10,8 +10,6 @@ import argparse
 import math
 import time
 
-TIMEOUT = 5
-
 # given function for computing checksum 
 def compute_checksum(packet):
     return hashlib.md5(packet.encode('utf-8')).hexdigest()
@@ -69,6 +67,8 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
     # start of next packet sent is at index size
     start = size
     end = start + size
+
+    udp_clientSock.settimeout(5)
 
     while (True):
         sequence_number = str(seq_int).zfill(7)
@@ -144,7 +144,7 @@ def main():
 
     # connection via udp, set a timeout, and bind with sender port
     udp_clientSock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    udp_clientSock.settimeout(TIMEOUT)
+    udp_clientSock.settimeout(10)
     udp_clientSock.bind((socket.gethostbyname(socket.gethostname()), c_port_sender))
 
     # send Intent Message via udp
