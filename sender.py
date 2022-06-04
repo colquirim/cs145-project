@@ -44,12 +44,11 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
             ACK_msg = ACK.decode()
         except socket.error:
             payload_chunk_size = ratio_slice * payload_chunk_size
-        #print("Trying to : {0}".format(ACK_msg))
-
-        if (ACK_msg[-32:] == compute_checksum(packet_string)):
-            print("Equal checksum found. Sending {0} characters each round.\n".format(payload_chunk_size))
-            print("Succesfully sent ({0}/{1}) characters.".format(payload_chunk_size, payload_size))
-            break
+        else:
+            if (ACK_msg[-32:] == compute_checksum(packet_string)):
+                print("Equal checksum found. Sending {0} characters each round.\n".format(payload_chunk_size))
+                print("Succesfully sent ({0}/{1}) characters.".format(payload_chunk_size, payload_size))
+                break
 
     return payload_chunk_size
 
