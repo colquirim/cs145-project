@@ -67,7 +67,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
 
 def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size):
     
-    udp_clientSock.settimeout(10)
+    udp_clientSock.settimeout(5)
     
     seq_int = 1
     transaction_number = str(int(transaction_int)).zfill(7)
@@ -96,8 +96,8 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
         except socket.error:
             continue
         else:
+            ACK_msg = ACK.decode()
             if (ACK_msg[-32: ] == compute_checksum(packet_string)):
-                ACK_msg = ACK.decode()
                 characters_sent = characters_sent + size  
                 if (end > len(payload_string)):
                     print("Succesfully sent ({0}/{1}) characters.".format(len(payload_string), len(payload_string)))
