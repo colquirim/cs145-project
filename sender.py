@@ -16,10 +16,13 @@ TIMEOUT = 10
 def compute_checksum(packet):
     return hashlib.md5(packet.encode('utf-8')).hexdigest()
 
+# function for getting content of given payload file
 def get_payload(payload_filename):
-    # read payload file
+    # open and read payload file
     payload_file = open(payload_filename, "r")
     payload_string = payload_file.read()
+    
+    # returning payload file contents
     return payload_string
 
 def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_receiver, i_ID, start_time):
@@ -96,8 +99,12 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
             end = end + size
             seq_int += 1
 
+# function for parsing arguments in command input
+# documentation for argparse can be found in https://docs.python.org/3/howto/argparse.html
 def parse_cmd(input_str):
     args = argparse.ArgumentParser()
+
+    # adding arguments to args and setting default values
     args.add_argument('-f', dest='f', default = "8e1292ed.txt")
     args.add_argument('-a', dest='a', default = "10.0.7.141")
     args.add_argument('-s', dest='s', default = 9000, type=int)
@@ -106,10 +113,11 @@ def parse_cmd(input_str):
 
     cmd_args = args.parse_args()
 
+    # returning parsed arguments
     return cmd_args
 
 def main():
-    # FOR PARSING ARGUMENTS
+    ### FOR PARSING ARGUMENTS
     # args_list is a list of arguments starting from after sys.argv[0]
     # which is the filename "sender.py"
     args_list = sys.argv[1:]
