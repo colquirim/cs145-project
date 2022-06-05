@@ -71,7 +71,8 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
         try:
             ACK, addr = udp_clientSock.recvfrom(1024)
         except socket.error:
-            payload_chunk_size = math.floor(ratio_slice * payload_chunk_size)
+            if (payload_chunk_size != 1):
+                payload_chunk_size = math.floor(ratio_slice * payload_chunk_size)
         else:
             # when we do receive a message from server, we decode and print it on the terminal
             ACK_msg = ACK.decode()
