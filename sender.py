@@ -71,6 +71,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
         try:
             ACK, addr = udp_clientSock.recvfrom(1024)
         except socket.error:
+            # if statement for not reducing 1 further to 0
             if (payload_chunk_size != 1):
                 payload_chunk_size = math.floor(ratio_slice * payload_chunk_size)
         else:
@@ -101,7 +102,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
 def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_receiver, c_port_sender, i_ID, payload_string, size):
    
     # setting the socket timeout to 5
-    udp_clientSock.settimeout(5)
+    udp_clientSock.settimeout(10)
     
     # seq_int is 1 because we sent the sequence number 0 earlier
     # transaction_number into string with leading zeroes
