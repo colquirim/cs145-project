@@ -92,6 +92,7 @@ def find_max_size(payload_string, transaction_int, udp_clientSock, a_IP, s_port_
             break
 
     # code block to check how long it took to find the maximum size
+    print(payload_size_guesses)
     end_time = time.time()
     print("Time to find max payload size: {0}\n".format(round(end_time - start_time), 3))
 
