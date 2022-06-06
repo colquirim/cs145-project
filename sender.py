@@ -150,7 +150,7 @@ def send_payload(transaction_int, udp_clientSock, f_filename, a_IP, s_port_recei
             # ACK_msg is the message received from server
             # check if the checksum from ACK_msg matches that of the checksum of the current packet_string
             ACK_msg = ACK.decode()
-            if ((ACK_msg[-32 : ] == compute_checksum(packet_string)) and (ACK_msg[3 : 10] == sequence_number)):
+            if ((ACK_msg[-32 : ] == compute_checksum(packet_string))):
                 # adjust the number of characters_sent to reflect the packet we just sent
                 characters_sent = characters_sent + size  
 
