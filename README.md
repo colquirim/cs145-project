@@ -32,5 +32,6 @@ Notes:
 - Arguments in the command should follow the format <flag> <value> <flag> <value>
   - For example:
     - python3 sender.py -a 10.0.7.141 -s 9000
-  - Note the space.
+  - Note the spaces.
 - The flags in the command can be arranged in any order.
+- Also note that if the transaction takes less than 120 seconds, we must wait a bit until the 120 seconds mark to try a new transaction.
