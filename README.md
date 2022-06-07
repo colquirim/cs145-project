@@ -23,6 +23,12 @@ The file sender.py can be run the following ways:
          1. With the example above, the -f, -a, and -s flags would use default values.
 
 Notes:
+- The flags stand for each of the following:
+  - -f filename_of_payload
+  - -a ip_address_of_receiver
+  - -s port_of_receiver
+  - -c port_of_sender
+  - -i assigned_id
 - The following are the default values for the flags:
    - -f: 8e1292ed.txt
    - -a: 10.0.7.141
